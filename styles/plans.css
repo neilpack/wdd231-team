@@ -1,0 +1,335 @@
+/* My Plans */
+
+.plans {
+  display: grid;
+  gap: var(--space-xl);
+  padding-block: var(--space-xl);
+}
+
+.page-head {
+  display: grid;
+  gap: var(--space-xs);
+}
+
+.page-head h1 {
+  font-size: var(--step-3);
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  display: grid;
+  gap: var(--space-2xs);
+  padding: var(--space-m);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.stats li:first-child {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #c9ccd4;
+}
+
+.stats strong {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1;
+  color: var(--ink);
+}
+
+.stats li:first-child strong {
+  color: var(--accent);
+}
+
+/* ---------- Sections ---------- */
+.plans__section {
+  display: grid;
+  gap: var(--space-m);
+}
+
+.plans__section h2 {
+  font-size: var(--step-2);
+}
+
+.plans__section h2:focus {
+  outline: none;
+}
+
+.plans__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+/* ---------- Session list ---------- */
+.session-list {
+  display: grid;
+  gap: var(--space-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.session {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-m);
+  align-items: center;
+  padding: var(--space-m);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+}
+
+.session__date {
+  display: grid;
+  justify-items: center;
+  width: 4rem;
+  padding: var(--space-xs) 0;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.session__date strong {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.session__info h3 {
+  font-size: var(--step-1);
+}
+
+.session__info p {
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.session__actions {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 40rem) {
+  .session {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .session__actions {
+    grid-column: auto;
+  }
+}
+
+.session--past .session__date {
+  background: #ece9df;
+}
+
+.status {
+  display: inline-block;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.status--completed,
+.status--active,
+.status--paid { background: #d6f5dc; color: #14532d; }
+.status--cancelled { background: #f1f0eb; color: #4b5060; }
+
+.show-more {
+  justify-self: start;
+}
+
+/* ---------- Subscriptions ---------- */
+.sub-grid {
+  display: grid;
+  gap: var(--space-s);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+.sub-card {
+  display: grid;
+  gap: var(--space-s);
+  padding: var(--space-l);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow);
+}
+
+.sub-card--cancelled {
+  box-shadow: none;
+  background: transparent;
+  border-style: dashed;
+}
+
+.sub-card__head {
+  display: flex;
+  gap: var(--space-s);
+  align-items: center;
+}
+
+.sub-card__head h3 {
+  font-size: var(--step-1);
+}
+
+.sub-card__price {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+}
+
+.sub-card dl {
+  display: grid;
+  gap: var(--space-2xs);
+  font-size: var(--step--1);
+}
+
+.sub-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-s);
+}
+
+.sub-card dt {
+  color: var(--muted);
+}
+
+.sub-card dd {
+  font-weight: 600;
+}
+
+.sub-card .button {
+  justify-self: start;
+}
+
+/* ---------- Disclosure ---------- */
+.disclosure summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--space-m);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.disclosure[open] summary {
+  margin-bottom: var(--space-m);
+}
+
+/* ---------- Payments table ---------- */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
+}
+
+.payments {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+.payments caption {
+  padding: var(--space-s) var(--space-m);
+  text-align: left;
+  color: var(--muted);
+}
+
+.payments th,
+.payments td {
+  padding: var(--space-s) var(--space-m);
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.payments thead th {
+  background: #f1efe8;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.payments .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.payments tfoot th,
+.payments tfoot td {
+  font-weight: 800;
+  background: #f1efe8;
+}
+
+/* On small screens each row becomes a stacked card. */
+@media (max-width: 39.99rem) {
+  .payments thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .payments tbody tr {
+    display: grid;
+    padding: var(--space-s) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .payments tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-m);
+    padding: var(--space-2xs) var(--space-m);
+    border: 0;
+  }
+
+  .payments tbody td::before {
+    content: attr(data-label);
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .payments .num {
+    text-align: right;
+  }
+}
+
+/* ---------- Demo tools ---------- */
+.demo-tools {
+  padding: var(--space-l);
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-l);
+}
+
+.demo-tools__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}

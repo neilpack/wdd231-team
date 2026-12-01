@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spotter Test Results</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../styles/base.css">
+  <style>
+    .tests { display: grid; gap: var(--space-m); padding-block: var(--space-xl); }
+    .tests ol { display: grid; gap: var(--space-2xs); padding-left: 1.5rem; }
+    .pass::marker { content: "✓  "; color: var(--success); }
+    .fail::marker { content: "✗  "; color: var(--danger); }
+    .fail { color: var(--danger); font-weight: 600; }
+    pre { white-space: pre-wrap; font-size: 0.85rem; color: var(--ink); font-weight: 400; }
+  </style>
+</head>
+<body>
+  <main class="container tests">
+    <h1>Test results</h1>
+    <p class="muted">Unit, storage and data tests running in this browser. The file and link checks in <code>site.test.mjs</code> need Node, so they run in GitHub Actions.</p>
+    <p class="notice" role="status" data-summary>Running tests…</p>
+    <ol data-results></ol>
+    <p><a href="../index.html">Back to the site</a></p>
+  </main>
+
+  <script type="module">
+    import "./format.test.mjs";
+    import "./booking.test.mjs";
+    import "./storage.test.mjs";
+    import "./data.test.mjs";
+    import { run, } from "./harness.mjs";
+
+    const escape = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+    const { results, passed, failed } = await run();
+
+    document.querySelector("[data-results]").innerHTML = results
+      .map((r) => r.ok
+        ? `<li class="pass">${escape(r.name)}</li>`
+        : `<li class="fail">${escape(r.name)}<pre>${escape(r.error)}</pre></li>`)
+      .join("");
+
+    const summary = document.querySelector("[data-summary]");
+    summary.textContent = `${passed} passed, ${failed} failed, ${results.length} total`;
+    summary.classList.add(failed ? "notice--error" : "notice--success");
+  </script>
+</body>
+</html>

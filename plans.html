@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Plans | Upcoming Sessions, Subscriptions and Payments | Spotter</title>
+  <meta name="description" content="See your upcoming personal training sessions, manage active subscriptions and review your payment history.">
+  <meta name="theme-color" content="#14161b">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/plans.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="scripts/plans.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">▲</span>Spotter</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#packages">Packages</a></li>
+          <li><a href="book.html">Book training</a></li>
+          <li><a href="plans.html" aria-current="page">My Plans <span class="nav-badge" data-plans-badge hidden></span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container plans">
+    <div class="page-head">
+      <p class="eyebrow">My Plans</p>
+      <h1 data-greeting>My Plans</h1>
+      <p class="muted">Everything you've booked, saved in this browser.</p>
+    </div>
+
+    <div class="notice" role="status" data-notice hidden></div>
+
+    <ul class="stats" data-stats aria-label="Summary"></ul>
+
+    <section class="plans__section" aria-labelledby="upcoming-title">
+      <div class="plans__head">
+        <h2 id="upcoming-title" tabindex="-1">Upcoming sessions</h2>
+        <a class="button button--primary" href="book.html">Book a session</a>
+      </div>
+      <div data-upcoming></div>
+    </section>
+
+    <section class="plans__section" aria-labelledby="subscriptions-title">
+      <h2 id="subscriptions-title" tabindex="-1">Subscriptions</h2>
+      <div data-subscriptions></div>
+    </section>
+
+    <section class="plans__section" aria-labelledby="history-title">
+      <h2 id="history-title">Past and cancelled sessions</h2>
+      <details class="disclosure" data-past-wrapper>
+        <summary data-past-summary>Show past sessions</summary>
+        <div data-past></div>
+      </details>
+    </section>
+
+    <section class="plans__section" aria-labelledby="payments-title">
+      <h2 id="payments-title">Payment history</h2>
+      <div data-payments></div>
+    </section>
+
+    <section class="plans__section demo-tools" aria-labelledby="demo-title">
+      <h2 id="demo-title">Demo tools</h2>
+      <p class="muted">This site is a WDD 231 class project. You can load sample data or clear everything saved in this browser.</p>
+      <div class="demo-tools__actions">
+        <button type="button" class="button button--ghost" data-load-demo>Load demo data</button>
+        <button type="button" class="button button--danger" data-reset>Reset all data</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="brand"><span class="brand__mark" aria-hidden="true">▲</span>Spotter</p>
+        <p>&copy; <span data-year>2026</span> WDD 231 Class Team Project: Neil Pack, Jacob Hirschi, Dias Doktyrbek. No real bookings or payments are made.</p>
+      </div>
+      <ul>
+        <li><a href="index.html#packages">Packages</a></li>
+        <li><a href="book.html">Book training</a></li>
+        <li><a href="plans.html">My Plans</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <form method="dialog" class="dialog__body">
+      <h2 id="confirm-dialog-title" data-confirm-title>Are you sure?</h2>
+      <p data-confirm-message></p>
+      <div class="dialog__actions">
+        <button class="button button--ghost" value="cancel">Keep it</button>
+        <button class="button button--danger" value="confirm" data-confirm-yes>Confirm</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

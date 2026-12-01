@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Training | Choose a Package and Personal Trainer | Spotter</title>
+  <meta name="description" content="Book personal training in five steps: choose a package, pick a trainer, set your schedule, add payment and review your booking.">
+  <meta name="theme-color" content="#14161b">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/book.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="module" src="scripts/book.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html"><span class="brand__mark" aria-hidden="true">▲</span>Spotter</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-toggle__bars" aria-hidden="true"></span>
+        <span class="visually-hidden">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#packages">Packages</a></li>
+          <li><a href="book.html" aria-current="page">Book training</a></li>
+          <li><a href="plans.html">My Plans <span class="nav-badge" data-plans-badge hidden></span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container book">
+    <div class="page-head">
+      <p class="eyebrow">Book training</p>
+      <h1>Book your training</h1>
+      <p class="muted">Your progress is saved as you go, so you can refresh or come back later.</p>
+    </div>
+
+    <nav aria-label="Booking steps">
+      <ol class="stepper" data-stepper></ol>
+    </nav>
+
+    <div class="notice" role="status" data-notice hidden></div>
+
+    <div class="book__layout" data-booking-area>
+      <form class="book__panel card" data-booking-form novalidate>
+
+        <!-- Step 1: Package -->
+        <section class="step" data-step="package" aria-labelledby="step-package-title">
+          <h2 id="step-package-title" tabindex="-1">Choose a package</h2>
+          <fieldset class="fieldset" aria-describedby="packageId-error">
+            <legend class="visually-hidden">Package</legend>
+            <div class="option-grid" data-package-options></div>
+          </fieldset>
+          <p class="field-error" id="packageId-error" data-error-for="packageId"></p>
+        </section>
+
+        <!-- Step 2: Trainer -->
+        <section class="step" data-step="trainer" aria-labelledby="step-trainer-title" hidden>
+          <h2 id="step-trainer-title" tabindex="-1">Choose a trainer</h2>
+          <div class="trainer-tools">
+            <div class="filter-bar" role="group" aria-label="Filter trainers by activity" data-trainer-filters></div>
+            <div class="field field--search">
+              <label for="trainer-search">Search by name or specialty title</label>
+              <input id="trainer-search" type="search" placeholder="e.g. Maya or Yoga" autocomplete="off">
+            </div>
+          </div>
+          <p class="results-count" aria-live="polite" data-trainer-count></p>
+          <fieldset class="fieldset" aria-describedby="trainerId-error">
+            <legend class="visually-hidden">Trainer</legend>
+            <div class="option-grid option-grid--trainers" data-trainer-options></div>
+          </fieldset>
+          <p class="field-error" id="trainerId-error" data-error-for="trainerId"></p>
+        </section>
+
+        <!-- Step 3: Details -->
+        <section class="step" data-step="details" aria-labelledby="step-details-title" hidden>
+          <h2 id="step-details-title" tabindex="-1">Session details</h2>
+          <p class="muted" data-trainer-availability></p>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="activityId">Activity</label>
+              <select id="activityId" name="activityId" aria-describedby="activityId-error" required></select>
+              <p class="field-error" id="activityId-error" data-error-for="activityId"></p>
+            </div>
+
+            <div class="field">
+              <label for="time">Start time</label>
+              <select id="time" name="time" aria-describedby="time-error" required></select>
+              <p class="field-error" id="time-error" data-error-for="time"></p>
+            </div>
+
+            <fieldset class="field field--full fieldset" aria-describedby="location-error">
+              <legend>Location</legend>
+              <div class="radio-row" data-location-options></div>
+              <p class="field-error" id="location-error" data-error-for="location"></p>
+            </fieldset>
+
+            <div class="field field--full">
+              <label for="startDate">First session date</label>
+              <input id="startDate" name="startDate" type="date" aria-describedby="startDate-hint startDate-error" required>
+              <p class="hint" id="startDate-hint" data-date-hint></p>
+              <div class="quick-dates" role="group" aria-label="Next available dates" data-quick-dates></div>
+              <p class="field-error" id="startDate-error" data-error-for="startDate"></p>
+            </div>
+
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" aria-describedby="name-error" required>
+              <p class="field-error" id="name-error" data-error-for="name"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required>
+              <p class="field-error" id="email-error" data-error-for="email"></p>
+            </div>
+
+            <div class="field field--full">
+              <label for="goals">Goals or injuries your trainer should know about <span class="muted">(optional)</span></label>
+              <textarea id="goals" name="goals" rows="3" maxlength="300" aria-describedby="goals-count goals-error"></textarea>
+              <p class="hint" id="goals-count" data-goals-count>0 / 300 characters</p>
+              <p class="field-error" id="goals-error" data-error-for="goals"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 4: Payment -->
+        <section class="step" data-step="payment" aria-labelledby="step-payment-title" hidden>
+          <h2 id="step-payment-title" tabindex="-1">Payment</h2>
+          <p class="notice">
+            <span><strong>This is a simulation.</strong> Do not enter a real card. Use the test card <code>4242 4242 4242 4242</code> with any future expiry date and any 3-digit code. Only the last four digits are saved.</span>
+          </p>
+          <p class="saved-card" data-saved-card hidden></p>
+
+          <div class="field-grid">
+            <div class="field field--full">
+              <label for="cardName">Name on card</label>
+              <input id="cardName" name="cardName" type="text" autocomplete="off" aria-describedby="cardName-error">
+              <p class="field-error" id="cardName-error" data-error-for="cardName"></p>
+            </div>
+            <div class="field field--full">
+              <label for="cardNumber">Card number</label>
+              <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="off" maxlength="23" placeholder="1234 5678 9012 3456" aria-describedby="cardNumber-error">
+              <p class="field-error" id="cardNumber-error" data-error-for="cardNumber"></p>
+            </div>
+            <div class="field">
+              <label for="expiry">Expiry (MM/YY)</label>
+              <input id="expiry" name="expiry" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY" aria-describedby="expiry-error">
+              <p class="field-error" id="expiry-error" data-error-for="expiry"></p>
+            </div>
+            <div class="field">
+              <label for="cvc">Security code</label>
+              <input id="cvc" name="cvc" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="123" aria-describedby="cvc-error">
+              <p class="field-error" id="cvc-error" data-error-for="cvc"></p>
+            </div>
+          </div>
+          <button type="button" class="text-button" data-fill-test-card>Fill in the test card</button>
+        </section>
+
+        <!-- Step 5: Review -->
+        <section class="step" data-step="review" aria-labelledby="step-review-title" hidden>
+          <h2 id="step-review-title" tabindex="-1">Review and confirm</h2>
+          <div data-review></div>
+          <div class="field checkbox-field">
+            <input id="agree" name="agree" type="checkbox" aria-describedby="agree-error">
+            <label for="agree">I understand this is a class project and no real payment will be made.</label>
+          </div>
+          <p class="field-error" id="agree-error" data-error-for="agree"></p>
+        </section>
+
+        <div class="form-nav">
+          <button type="button" class="button button--ghost" data-back>Back</button>
+          <button type="submit" class="button button--primary" data-next>Continue</button>
+        </div>
+      </form>
+
+      <aside class="summary card" aria-labelledby="summary-title">
+        <h2 id="summary-title">Your booking</h2>
+        <div data-summary></div>
+        <button type="button" class="text-button summary__reset" data-start-over>Start over</button>
+      </aside>
+    </div>
+
+    <section class="confirmation card" data-confirmation aria-labelledby="confirmation-title" hidden>
+      <p class="confirmation__icon" aria-hidden="true">✓</p>
+      <h2 id="confirmation-title" tabindex="-1">You're booked!</h2>
+      <div data-confirmation-details></div>
+      <div class="confirmation__actions">
+        <a class="button button--primary" href="plans.html">Go to My Plans</a>
+        <a class="button button--ghost" href="book.html">Book another session</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="brand"><span class="brand__mark" aria-hidden="true">▲</span>Spotter</p>
+        <p>&copy; <span data-year>2026</span> WDD 231 Class Team Project: Neil Pack, Jacob Hirschi, Dias Doktyrbek. No real bookings or payments are made.</p>
+      </div>
+      <ul>
+        <li><a href="index.html#packages">Packages</a></li>
+        <li><a href="book.html">Book training</a></li>
+        <li><a href="plans.html">My Plans</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <dialog id="trainer-dialog" aria-labelledby="trainer-dialog-title">
+    <div class="dialog__body">
+      <button class="dialog__close" type="button" data-close-dialog aria-label="Close profile">&times;</button>
+      <div data-dialog-content></div>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <form method="dialog" class="dialog__body">
+      <h2 id="confirm-dialog-title" data-confirm-title>Are you sure?</h2>
+      <p data-confirm-message></p>
+      <div class="dialog__actions">
+        <button class="button button--ghost" value="cancel">Keep it</button>
+        <button class="button button--danger" value="confirm" data-confirm-yes>Confirm</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
