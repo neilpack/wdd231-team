@@ -1,0 +1,38 @@
+# Runs the test suite on every pull request (and on pushes to main).
+# A red X on the pull request means a test failed; open the "Details" link to see which one.
+#
+# Node is only used here to run the tests. The site itself has no build step,
+# no package.json and no dependencies.
+
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Unit, data and site checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax
+        run: |
+          for file in $(find scripts data tests -name "*.js" -o -name "*.mjs"); do
+            node --check "$file" || exit 1
+          done
+
+      - name: Run tests
+        run: node tests/run-node.mjs
