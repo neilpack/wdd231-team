@@ -1,0 +1,28 @@
+{
+  "name": "wdd231-team",
+  "version": "1.0.0",
+  "description": "A team website for **WDD 231**. Visitors compare training packages, choose a personal trainer for activities like weightlifting, yoga, running, boxing and sports performance, and book sessions through a five-step flow. **My Plans** shows upcoming sessions, active subscriptions and payment history.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/neilpack/wdd231-team.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/neilpack/wdd231-team/issues"
+  },
+  "homepage": "https://github.com/neilpack/wdd231-team#readme",
+  "devDependencies": {
+    "vite-plus": "^1.9.0"
+  }
+}
