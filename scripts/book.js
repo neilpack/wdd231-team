@@ -511,6 +511,12 @@ function formatCardInputs(event) {
 }
 
 function setupEvents() {
+  $("#agree").addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+    if (!event.repeat) event.currentTarget.click();
+  });
+
   form.addEventListener("change", handleFieldChange);
   form.addEventListener("input", (event) => {
     formatCardInputs(event);
