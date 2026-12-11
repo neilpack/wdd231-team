@@ -1,8 +1,8 @@
-# Spotter: Personal Trainer Scheduler
+# Personal Trainer Scheduler
 
 A team website for **WDD 231**. Visitors compare training packages, choose a personal trainer for activities like weightlifting, yoga, running, boxing and sports performance, and book sessions through a five-step flow. **My Plans** shows upcoming sessions, active subscriptions and payment history.
 
-This is a **simulation** built with plain HTML, CSS and JavaScript. There is no real backend: trainers live in `data/trainers.json`, which the pages load with `fetch()`, while packages and activities live in `.mjs` files that the pages import, and bookings are saved in the browser's `localStorage`. No real payments are made.
+This is a **class project** built with plain HTML, CSS and JavaScript. This a static website. Trainers live in `data/trainers.json`, which the pages load with `fetch()`, while packages and activities live in `.mjs` files that the pages import, and bookings are saved in the browser's `localStorage`. No real payments are made.
 
 ## Team
 
@@ -25,15 +25,6 @@ The booking page accepts URL parameters so other pages can link straight into th
 - `book.html?trainer=maya-chen` preselects a trainer
 - `book.html?activity=yoga` filters the trainer list
 - Unknown values (for example `?trainer=nobody`) show a friendly message instead of breaking
-
-## Running the site locally
-
-Pages use JavaScript **modules** (`import` / `export`), and browsers block modules opened straight from the file system (`file://`). Use a local server:
-
-- **VS Code:** install the **Live Server** extension, right-click `index.html`, and choose **Open with Live Server**.
-- **Python (optional):** run `python -m http.server` in the project folder and open <http://localhost:8000>.
-
-Tip: on **My Plans**, click **Load demo data** to fill the site with a sample membership, upcoming sessions and payments. **Reset all data** clears everything.
 
 ## Project structure
 
@@ -102,22 +93,9 @@ Node is used only to run the tests. The site has no `package.json`, no dependenc
 
 ### Automatic checks on pull requests
 
-`.github/workflows/tests.yml` runs on every pull request and every push to `main`. It checks the JavaScript syntax, then runs `node tests/run-node.mjs`. A failing test puts a red ✗ on the pull request, and the **Details** link shows which test failed.
+`.github/workflows/tests.yml` runs on every pull request and every push to `main`. It checks the JavaScript syntax, then runs `node tests/run-node.mjs`. 
 
-To block merging until the checks pass: **Settings → Branches → Add branch protection rule** for `main`, then turn on **Require status checks to pass before merging** and select **Unit, data and site checks**.
-
-### Why these checks matter in production
-
-Windows and macOS ignore letter case in file names, but GitHub Pages does not. A link to `Styles/base.css` works on a laptop and breaks on the deployed site. Paths starting with `/` also break, because a GitHub Pages project site is served from `/wdd231-team/`, not from the domain root. The site tests catch both before they are merged.
-
-## Deploying to GitHub Pages
-
-1. Merge into `main`.
-2. In the repository, go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save.
-4. After a minute the site is live at `https://neilpack.github.io/wdd231-team/`. Test it there, not just locally.
-
-## Definition of Done (Team Standard)
+## Definition of Done (Our Team Standard)
 
 A task is done when it:
 
@@ -125,7 +103,8 @@ A task is done when it:
 - Can be fully used with a keyboard
 - Produces no console errors
 - Passes `node tests/run-node.mjs` (and the GitHub Actions check)
-- Has been reviewed through a pull request and merged into `main` without breaking the site
+- Lint check passes
+- Has been reviewed through a pull request and merged into `main`
 
 ## Workflow
 
