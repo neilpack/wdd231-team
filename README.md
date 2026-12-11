@@ -2,7 +2,7 @@
 
 A team website for **WDD 231**. Visitors compare training packages, choose a personal trainer for activities like weightlifting, yoga, running, boxing and sports performance, and book sessions through a five-step flow. **My Plans** shows upcoming sessions, active subscriptions and payment history.
 
-This is a **simulation** built with plain HTML, CSS and JavaScript. There is no real backend: trainers, packages and activities live in `.mjs` files that the pages import, and bookings are saved in the browser's `localStorage`. No real payments are made.
+This is a **simulation** built with plain HTML, CSS and JavaScript. There is no real backend: trainers live in `data/trainers.json`, which the pages load with `fetch()`, while packages and activities live in `.mjs` files that the pages import, and bookings are saved in the browser's `localStorage`. No real payments are made.
 
 ## Team
 
@@ -40,13 +40,14 @@ Tip: on **My Plans**, click **Load demo data** to fill the site with a sample me
 ```
 index.html, book.html, plans.html   Pages
 data/
-  trainers.mjs        Trainers (the simulated "backend")
+  trainers.json       Trainers, loaded with fetch() (the simulated "backend")
   packages.mjs        Training packages
   activities.mjs      Activities trainers can coach
 scripts/
   home.js, book.js, plans.js   One entry script per page
   modules/
     booking.mjs       Pricing, scheduling, validation, creating/cancelling bookings (pure functions)
+    data.mjs          Fetches data/trainers.json and shows an error if it fails
     storage.mjs       localStorage load/save with validation of missing or damaged data
     format.mjs        Money, date and HTML-escaping helpers
     templates.mjs     HTML template functions for cards and options
@@ -63,7 +64,7 @@ docs/                 Learning contracts and planning notes
 
 ### Adding a trainer
 
-Open `data/trainers.mjs`, copy one trainer object, give it a unique `id`, and save. The home page, the booking page and the price calculations pick it up automatically. The data tests check that its specialties, weekdays, times and locations are valid.
+Open `data/trainers.json`, copy one trainer object (JSON needs double quotes and no trailing commas), give it a unique `id`, and save. The home page, the booking page and the price calculations pick it up automatically. The data tests check that its specialties, weekdays, times and locations are valid.
 
 ### What is saved in localStorage
 

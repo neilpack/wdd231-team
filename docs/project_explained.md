@@ -39,7 +39,7 @@ wdd231-team/
 ├── book.html             Booking flow
 ├── plans.html            My Plans
 ├── data/                 The simulated "backend" (plain data, no logic)
-│   ├── trainers.mjs
+│   ├── trainers.json
 │   ├── packages.mjs
 │   └── activities.mjs
 ├── scripts/
@@ -85,7 +85,7 @@ graph LR
   end
 
   subgraph Data
-    trainers.mjs
+    trainers.json
     packages.mjs
     activities.mjs
   end
@@ -102,7 +102,7 @@ graph LR
   storage.mjs --> booking.mjs & format.mjs
   templates.mjs --> format.mjs
   nav.mjs --> booking.mjs & format.mjs & storage.mjs
-  demo.mjs --> trainers.mjs & packages.mjs & booking.mjs & format.mjs & storage.mjs
+  demo.mjs --> packages.mjs & booking.mjs & format.mjs & storage.mjs
 ```
 
 ### The same thing as a table
@@ -147,13 +147,13 @@ These files contain **only data**: arrays of plain objects that are exported. Th
 
 | File | What it holds | Where it shows up |
 | --- | --- | --- |
-| `trainers.mjs` | 8 trainers: name, title, specialties, price per session, rating, bio, certifications, working days, start times, locations, avatar colour | Trainer grid on the home page, step 2 of booking, profile dialogs, My Plans |
+| `trainers.json` | 8 trainers: name, title, specialties, price per session, rating, bio, certifications, working days, start times, locations, avatar colour | Trainer grid on the home page, step 2 of booking, profile dialogs, My Plans |
 | `packages.mjs` | 4 packages: Drop-In, Starter 4-Pack, Monthly Membership, Elite. Each has a session count, sessions per week, `"one-time"` or `"monthly"` billing, and a discount | Package cards on the home page, step 1 of booking, prices everywhere |
 | `activities.mjs` | 7 activities (weightlifting, yoga, sports, running, boxing, pilates, mobility) | Filter chips, the activity dropdown in booking, the coloured tags on cards |
 
 **How they connect to each other:** trainers point to activities by `id`. For example, `specialties: ["yoga", "mobility"]` must match ids in `activities.mjs`. Packages don't name trainers. Any package works with any trainer, and the price is *trainer rate × sessions − package discount*.
 
-**Adding a trainer:** copy an object in `trainers.mjs`, change the `id` and the details, and save. The whole site picks it up. The data tests catch typos such as a misspelled specialty or weekday.
+**Adding a trainer:** copy an object in `trainers.json`, change the `id` and the details, and save. The whole site picks it up. The data tests catch typos such as a misspelled specialty or weekday.
 
 ---
 
@@ -227,7 +227,7 @@ To look at these yourself: DevTools → **Application** → **Local Storage**. D
 **Important details:**
 - The demo data is **not a fixed list**. `demo.mjs` creates it **relative to today's date**, so it always has a mix of past and upcoming sessions whenever you present.
 - It is built with the **same functions as a real booking** (`buildBooking()` and `processRenewals()` from `booking.mjs`). So it always matches the shape of real data.
-- It uses the real trainers and packages from `data/trainers.mjs` and `data/packages.mjs` (trainer ids `maya-chen` and `priya-raman`, package ids `monthly` and `starter-4`). **If you rename or remove either trainer or either package, update `demo.mjs` too.**
+- It uses the real trainers and packages from `data/trainers.json` and `data/packages.mjs` (trainer ids `maya-chen` and `priya-raman`, package ids `monthly` and `starter-4`). **If you rename or remove either trainer or either package, update `demo.mjs` too.**
 - Loading demo data **replaces** whatever bookings were saved, and asks first if there are any.
 
 **Not demo data:** the tests in `tests/booking.test.mjs` and `tests/storage.test.mjs` use their own small made-up trainers and packages ("Test Lifter", "Test Yogi"). Those exist only inside the test files so the tests don't break when someone edits the real data. They never appear on the website.

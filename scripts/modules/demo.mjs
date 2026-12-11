@@ -3,7 +3,6 @@
 // starts next week. It uses the same buildBooking() function as the real flow,
 // so the demo data always matches the shape of real bookings.
 
-import { trainers } from "../../data/trainers.mjs";
 import { packages } from "../../data/packages.mjs";
 import { addBookingToState, buildBooking, createDraft, processRenewals } from "./booking.mjs";
 import { addDays, weekdayOf } from "./format.mjs";
@@ -25,7 +24,8 @@ function demoDraft({ packageId, trainerId, activityId, location, startDate, time
   };
 }
 
-export function buildDemoState(today) {
+/** `trainers` is the list fetched by the page (see modules/data.mjs). */
+export function buildDemoState(today, trainers) {
   const maya = trainers.find((t) => t.id === "maya-chen");
   const priya = trainers.find((t) => t.id === "priya-raman");
   const context = { packages, trainers };

@@ -4,14 +4,18 @@
 
 import { activities } from "../data/activities.mjs";
 import { packages } from "../data/packages.mjs";
-import { trainers } from "../data/trainers.mjs";
 import { cancelSession, cancelSubscription, findById, listSessions, processRenewals } from "./modules/booking.mjs";
+import { loadTrainers } from "./modules/data.mjs";
 import { buildDemoState } from "./modules/demo.mjs";
 import { confirmAction } from "./modules/dialog.mjs";
 import { escapeHTML, formatCurrency, formatDate, formatTime, LOCATION_LABELS, parseISODate, pluralize, todayISO } from "./modules/format.mjs";
 import { initSiteChrome, updatePlansBadge } from "./modules/nav.mjs";
 import { clearAll, emptyState, loadState, saveState } from "./modules/storage.mjs";
 import { avatar } from "./modules/templates.mjs";
+
+// Trainers are fetched from data/trainers.json (see modules/data.mjs).
+// Top-level await: the rest of this script runs once they have loaded.
+const trainers = await loadTrainers();
 
 const today = todayISO();
 const activitiesById = Object.fromEntries(activities.map((a) => [a.id, a]));
@@ -267,7 +271,7 @@ function setupEvents() {
       if (!ok) return;
     }
     showAllUpcoming = false;
-    commit(buildDemoState(today), "Demo data loaded. Refresh the page and it will still be here.");
+    commit(buildDemoState(today, trainers), "Demo data loaded. Refresh the page and it will still be here.");
   });
 
   $("[data-reset]").addEventListener("click", async () => {
