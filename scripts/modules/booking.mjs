@@ -161,10 +161,10 @@ export function passesLuhn(number) {
 
 export function cardBrand(number) {
   const digits = String(number).replace(/\D/g, "");
-  if (/^4/.test(digits)) return "Visa";
+  if (digits.startsWith("4")) return "Visa";
   if (/^(5[1-5]|2[2-7])/.test(digits)) return "Mastercard";
   if (/^3[47]/.test(digits)) return "Amex";
-  if (/^6/.test(digits)) return "Discover";
+  if (digits.startsWith("6")) return "Discover";
   return "Card";
 }
 
@@ -328,7 +328,7 @@ export function cancelSubscription(state, subscriptionId, today) {
  * Simulate monthly billing: for each active subscription whose billing date
  * has arrived, record a renewal payment and schedule next month's sessions.
  */
-export function processRenewals(state, { packages, trainers, today, now = new Date(), idFn = makeId }) {
+export function processRenewals(state, { packages, trainers, today, idFn = makeId }) {
   let next = state;
   let changed = false;
 
