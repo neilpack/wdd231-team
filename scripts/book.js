@@ -9,7 +9,6 @@
 
 import { activities } from "../data/activities.mjs";
 import { packages } from "../data/packages.mjs";
-import { trainers } from "../data/trainers.mjs";
 import {
   addBookingToState,
   buildBooking,
@@ -28,6 +27,7 @@ import {
   validatePayment,
   validateTrainerStep,
 } from "./modules/booking.mjs";
+import { loadTrainers } from "./modules/data.mjs";
 import { confirmAction, setupDialog } from "./modules/dialog.mjs";
 import {
   addDays,
@@ -44,6 +44,10 @@ import {
 import { initSiteChrome, updatePlansBadge } from "./modules/nav.mjs";
 import { clearDraft, loadDraft, loadState, saveDraft, saveState } from "./modules/storage.mjs";
 import { billingLabel, packageOption, trainerOption, trainerProfile } from "./modules/templates.mjs";
+
+// Trainers are fetched from data/trainers.json (see modules/data.mjs).
+// Top-level await: the rest of this script runs once they have loaded.
+const trainers = await loadTrainers();
 
 const today = todayISO();
 const context = { packages, trainers, today };

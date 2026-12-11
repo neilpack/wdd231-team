@@ -1,0 +1,271 @@
+[
+  {
+    "id": "maya-chen",
+    "name": "Maya Chen",
+    "title": "Strength & Conditioning Coach",
+    "specialties": [
+      "weightlifting",
+      "mobility"
+    ],
+    "rate": 60,
+    "experienceYears": 9,
+    "rating": 4.9,
+    "reviews": 212,
+    "bio": "Former collegiate thrower who now helps beginners and lifters alike build strength that lasts. Maya's sessions focus on clean technique first and heavier weights second.",
+    "certifications": [
+      "NSCA-CSCS",
+      "USA Weightlifting L2"
+    ],
+    "days": [
+      "Mon",
+      "Wed",
+      "Fri"
+    ],
+    "times": [
+      "06:00",
+      "07:30",
+      "17:30"
+    ],
+    "locations": [
+      "gym",
+      "virtual"
+    ],
+    "accent": "#ff7a45"
+  },
+  {
+    "id": "andre-silva",
+    "name": "André Silva",
+    "title": "Sports Performance Specialist",
+    "specialties": [
+      "sports",
+      "running"
+    ],
+    "rate": 70,
+    "experienceYears": 12,
+    "rating": 4.8,
+    "reviews": 168,
+    "bio": "André has trained high-school, college and semi-pro soccer players. Expect sprint mechanics, plyometrics and conditioning designed around your season.",
+    "certifications": [
+      "NASM-PES",
+      "USATF Level 1"
+    ],
+    "days": [
+      "Tue",
+      "Thu",
+      "Sat"
+    ],
+    "times": [
+      "07:00",
+      "16:00",
+      "18:00"
+    ],
+    "locations": [
+      "gym",
+      "outdoor"
+    ],
+    "accent": "#3b82f6"
+  },
+  {
+    "id": "priya-raman",
+    "name": "Priya Raman",
+    "title": "Yoga & Mindfulness Teacher",
+    "specialties": [
+      "yoga",
+      "mobility",
+      "pilates"
+    ],
+    "rate": 45,
+    "experienceYears": 7,
+    "rating": 5,
+    "reviews": 304,
+    "bio": "Priya blends vinyasa flow with practical mobility work. Her clients include runners, desk workers and anyone who wants to move without pain.",
+    "certifications": [
+      "RYT-500",
+      "Yoga for Athletes"
+    ],
+    "days": [
+      "Mon",
+      "Tue",
+      "Thu",
+      "Sat"
+    ],
+    "times": [
+      "06:30",
+      "12:00",
+      "19:00"
+    ],
+    "locations": [
+      "virtual",
+      "outdoor",
+      "gym"
+    ],
+    "accent": "#a855f7"
+  },
+  {
+    "id": "jordan-blake",
+    "name": "Jordan Blake",
+    "title": "Boxing & HIIT Coach",
+    "specialties": [
+      "boxing",
+      "sports"
+    ],
+    "rate": 55,
+    "experienceYears": 6,
+    "rating": 4.7,
+    "reviews": 141,
+    "bio": "Amateur Golden Gloves finalist turned coach. Jordan's pad-work sessions build coordination, confidence and serious cardio.",
+    "certifications": [
+      "USA Boxing Coach",
+      "ACE-CPT"
+    ],
+    "days": [
+      "Mon",
+      "Wed",
+      "Thu",
+      "Sat"
+    ],
+    "times": [
+      "08:00",
+      "17:00",
+      "19:30"
+    ],
+    "locations": [
+      "gym"
+    ],
+    "accent": "#ef4444"
+  },
+  {
+    "id": "elena-novak",
+    "name": "Elena Novak",
+    "title": "Pilates & Posture Coach",
+    "specialties": [
+      "pilates",
+      "mobility"
+    ],
+    "rate": 50,
+    "experienceYears": 10,
+    "rating": 4.9,
+    "reviews": 187,
+    "bio": "Elena trained as a dancer before teaching reformer and mat Pilates. She specialises in posture, core control and post-natal fitness.",
+    "certifications": [
+      "PMA-CPT",
+      "Pre/Post-Natal Specialist"
+    ],
+    "days": [
+      "Tue",
+      "Wed",
+      "Fri"
+    ],
+    "times": [
+      "09:00",
+      "12:30",
+      "18:30"
+    ],
+    "locations": [
+      "gym",
+      "virtual"
+    ],
+    "accent": "#14b8a6"
+  },
+  {
+    "id": "marcus-reed",
+    "name": "Marcus Reed",
+    "title": "Endurance Running Coach",
+    "specialties": [
+      "running",
+      "mobility"
+    ],
+    "rate": 50,
+    "experienceYears": 8,
+    "rating": 4.8,
+    "reviews": 96,
+    "bio": "Twelve-time marathoner who coaches first-time 5K runners up to Boston qualifiers. Marcus builds plans around your schedule, not the other way around.",
+    "certifications": [
+      "RRCA Running Coach",
+      "ACSM-CPT"
+    ],
+    "days": [
+      "Mon",
+      "Wed",
+      "Sat",
+      "Sun"
+    ],
+    "times": [
+      "05:45",
+      "07:00",
+      "18:00"
+    ],
+    "locations": [
+      "outdoor",
+      "virtual"
+    ],
+    "accent": "#f59e0b"
+  },
+  {
+    "id": "sofia-alvarez",
+    "name": "Sofía Alvarez",
+    "title": "Powerlifting Coach",
+    "specialties": [
+      "weightlifting",
+      "sports"
+    ],
+    "rate": 65,
+    "experienceYears": 11,
+    "rating": 4.9,
+    "reviews": 158,
+    "bio": "National-level powerlifter who loves teaching the squat, bench and deadlift. Sofía writes periodised programs for meets or simply for getting strong.",
+    "certifications": [
+      "USAPL Club Coach",
+      "NSCA-CPT"
+    ],
+    "days": [
+      "Tue",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "times": [
+      "06:00",
+      "16:30",
+      "18:30"
+    ],
+    "locations": [
+      "gym"
+    ],
+    "accent": "#ec4899"
+  },
+  {
+    "id": "kenji-watanabe",
+    "name": "Kenji Watanabe",
+    "title": "Mobility & Recovery Therapist",
+    "specialties": [
+      "mobility",
+      "yoga"
+    ],
+    "rate": 55,
+    "experienceYears": 5,
+    "rating": 4.8,
+    "reviews": 77,
+    "bio": "Kenji works with clients returning from injury and athletes who want to recover faster between hard sessions.",
+    "certifications": [
+      "FRC Mobility Specialist",
+      "NASM-CES"
+    ],
+    "days": [
+      "Mon",
+      "Tue",
+      "Thu",
+      "Fri"
+    ],
+    "times": [
+      "10:00",
+      "13:00",
+      "17:00"
+    ],
+    "locations": [
+      "gym",
+      "virtual"
+    ],
+    "accent": "#22c55e"
+  }
+]
