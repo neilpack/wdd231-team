@@ -1,11 +1,13 @@
-// Data integrity checks for the .mjs "backend".
+// Data integrity checks for the data files (.mjs modules and trainers.json).
 // If a teammate adds a trainer with a typo in a specialty or a weekday,
 // these tests fail in the pull request before it reaches main.
 
 import { describe, test, assert } from "./harness.mjs";
 import { activities } from "../data/activities.mjs";
 import { packages } from "../data/packages.mjs";
-import { trainers } from "../data/trainers.mjs";
+// The site fetches trainers.json; the tests import it directly so they also run in Node.
+import trainers from "../data/trainers.json" with { type: "json" };
+import { fetchTrainers } from "../scripts/modules/data.mjs";
 import { WEEKDAYS } from "../scripts/modules/format.mjs";
 
 const activityIds = new Set(activities.map((a) => a.id));
@@ -55,5 +57,34 @@ describe("data files", () => {
     for (const activity of activities) {
       assert.ok(trainers.some((t) => t.specialties.includes(activity.id)), `no trainer coaches "${activity.id}"`);
     }
+  });
+});
+
+describe("fetchTrainers", () => {
+  const fakeFetch = (status, body) => async () => ({ ok: status >= 200 && status < 300, status, json: async () => body });
+
+  test("returns the list when the request succeeds", async () => {
+    const list = await fetchTrainers(fakeFetch(200, trainers));
+    assert.equal(list.length, trainers.length);
+  });
+
+  test("throws when the file is missing", async () => {
+    let error = null;
+    try {
+      await fetchTrainers(fakeFetch(404, null));
+    } catch (e) {
+      error = e;
+    }
+    assert.ok(error && /404/.test(error.message), "expected an HTTP 404 error");
+  });
+
+  test("throws when the data is not a list", async () => {
+    let error = null;
+    try {
+      await fetchTrainers(fakeFetch(200, { trainers: [] }));
+    } catch (e) {
+      error = e;
+    }
+    assert.ok(error, "expected an error for non-array data");
   });
 });

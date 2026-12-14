@@ -1,16 +1,20 @@
-// Landing page: renders packages and trainers from the .mjs data files,
+// Landing page: renders packages (imported) and trainers (fetched from JSON),
 // remembers the activity filter in localStorage, and shows the visitor's
 // next booked session if they have one.
 
 import { activities } from "../data/activities.mjs";
 import { packages } from "../data/packages.mjs";
-import { trainers } from "../data/trainers.mjs";
 import { filterTrainers, findById, listSessions, lowestSessionPrice, processRenewals } from "./modules/booking.mjs";
+import { loadTrainers } from "./modules/data.mjs";
 import { setupDialog } from "./modules/dialog.mjs";
 import { escapeHTML, formatDate, formatTime, todayISO } from "./modules/format.mjs";
 import { initSiteChrome, updatePlansBadge } from "./modules/nav.mjs";
 import { loadState, saveState } from "./modules/storage.mjs";
 import { avatar, packageCard, trainerCard, trainerProfile } from "./modules/templates.mjs";
+
+// Trainers are fetched from data/trainers.json (see modules/data.mjs).
+// Top-level await: the rest of this script runs once they have loaded.
+const trainers = await loadTrainers();
 
 const FILTER_KEY = "trainerScheduler.homeFilter";
 const activitiesById = Object.fromEntries(activities.map((a) => [a.id, a]));

@@ -127,6 +127,25 @@
   gap: var(--space-m);
 }
 
+/* Each step fades and slides up when it appears. Steps are shown by removing
+   the `hidden` attribute (display: none), which restarts the animation every
+   time. The prefers-reduced-motion rule in base.css switches it off. */
+.step:not([hidden]) {
+  animation: step-enter 0.35s ease-out;
+}
+
+@keyframes step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .step h2 {
   font-size: var(--step-2);
 }
