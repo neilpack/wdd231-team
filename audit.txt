@@ -1,0 +1,9 @@
+Top findings from the audit.
+- There are a lot of problems with the project, for example: if the trainer data fails to load, the menu stops working on phones
+- The audit prompt found that the GitHub Actions test never runs. I eventually moved it into the correct folder so that the regression tests actually work.
+What you learned from the audit.
+- You may think a project is done but bugs can always exist. You don't know what you don't know. This means that if you are oblivious to bugs, they are still there.
+What changes your team made because of the audit.
+- We moved the regression tests into the correct directory because it was never actually running. The audit picked it up.
+Any findings you deferred and why.
+- The audit said that localStorage is saved indefinitely. I deferred from that injury notes are health information, and anyone using the same browser can read them. Pretty much anyone using the browser sees the same information on the sight so maybe we would like to add a login system later. 
